@@ -21,44 +21,7 @@ body {
   height: auto;
   display: block;
 }
-
-/* style.css */
-
-.banner {
-  position: relative;
-  width: calc(100% - 40px);
-  max-width: 1200px;
-  height: 600px;
-  margin: 30px auto 0;
-  overflow: hidden;
-  border-radius: 28px;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
-}
-
-.banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
-.overlay {
-  position: absolute;
-  inset: 0;
-  color: white;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.15),
-    rgba(0, 0, 0, 0.35)
-  );
-  animation: fadeIn 1.5s ease;
-}
+/* Navigation */
 .nav {
   background: white;
   border-top: 1px solid #eee;
@@ -84,37 +47,202 @@ body {
 .nav a:hover {
   color: #d48ca3;
 }
+/* Bnner */
 
-.description-site {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-  padding: 60px 40px;
-  background: white;
-  flex-wrap: wrap;
+.banner {
+  position: relative;
+  width: calc(100% - 40px);
+  max-width: 1200px;
+  height: 600px;
+  margin: 30px auto 0;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
 }
 
-.description-image img {
-  width: 350px;
-  max-width: 100%;
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
 }
 
-.description-text {
-  max-width: 500px;
+/* Description Section */
+.description-site{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:80px;
+    padding:120px 60px;
+    overflow:hidden;
+    background:white;
 }
 
-.description-text h2 {
-  margin-bottom: 15px;
-  color: #d48ca3;
+/* ---------------- BALL ---------------- */
+
+.ball-container{
+    width:170px;
+    height:170px;
+    animation:roll 2.2s ease forwards;
 }
 
-.description-text p {
-  line-height: 1.7;
+.ball{
+
+    width:170px;
+    height:170px;
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle at 30% 25%, #fff8ef 0%, #f7e6ca 18%, #e7c78d 50%, #cda46a 80%, #b38c54 100%);
+
+    box-shadow:
+    inset -18px -18px 35px rgba(0,0,0,.18),
+    inset 12px 12px 18px rgba(255,255,255,.7),
+    0 25px 40px rgba(0,0,0,.18);
+
+    position:relative;
 }
 
+.ball::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:55px;
+    height:55px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.85);
+
+    top:25px;
+    left:32px;
+
+    filter:blur(6px);
+}
+
+/* ---------------- TEXT ---------------- */
+
+.description-text{
+
+    max-width:550px;
+
+    opacity:0;
+
+    transform:translateX(-70px);
+
+    animation:textReveal 1s ease forwards;
+
+    animation-delay:2.1s;
+}
+
+.description-text h2{
+
+    color:#d48ca3;
+
+    font-size:2.4rem;
+
+    margin-bottom:20px;
+}
+
+.description-text p{
+
+    font-size:1.1rem;
+
+    line-height:1.9;
+
+    color:#555;
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+
+@keyframes roll{
+
+    0%{
+
+        transform:translateX(-900px) rotate(0deg);
+    }
+
+    70%{
+
+        transform:translateX(30px) rotate(850deg);
+    }
+
+    82%{
+
+        transform:translateX(-12px) rotate(900deg);
+    }
+
+    92%{
+
+        transform:translateX(8px) rotate(915deg);
+    }
+
+    100%{
+
+        transform:translateX(0px) rotate(920deg);
+    }
+}
+
+@keyframes textReveal{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-80px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+    }
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.description-site{
+
+flex-direction:column;
+text-align:center;
+gap:40px;
+
+}
+
+.description-text{
+
+animation:textRevealMobile 1s ease forwards;
+animation-delay:2.1s;
+
+}
+
+}
+
+@keyframes textRevealMobile{
+
+from{
+
+opacity:0;
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+/* Robes Section */
 .robes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));

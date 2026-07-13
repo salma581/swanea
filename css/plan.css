@@ -25,7 +25,7 @@ body {
     --bg-card: #ffffff;
     --bg-search: #ffffff;
     --bg-filter: #f1f3f8;
-    --bg-filter-active: #6c5ce7;
+    --bg-filter-active: #d48ca3;
     --text-primary: #1e1e2f;
     --text-secondary: #4a4a5a;
     --text-muted: #7a7a8a;
@@ -34,29 +34,53 @@ body {
     --border-radius: 16px;
     --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --border-color: #e9ecf2;
-    --icon-color: #6c5ce7;
+    --icon-color: #d48ca3;
 }
 
 /* ---------- THEME SOMBRE ---------- */
-body.dark-mode {
+body.dark-mode { 
     --bg-body: #12121a;
-    --bg-header: #1e1e2a;
-    --bg-card: #25253a;
-    --bg-search: #1e1e2a;
+    --bg-header: #1e1e2a; 
+    --bg-card: #25253a; 
+    --bg-search: #1e1e2a; 
     --bg-filter: #2a2a3e;
-    --bg-filter-active: #7c6cf0;
-    --text-primary: #f0f0f5;
-    --text-secondary: #c0c0d0;
+    --bg-filter-active: #d48ca3;
+    --text-primary: #f0f0f5; 
+    --text-secondary: #c0c0d0; 
     --text-muted: #9898a8;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-    --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
-    --border-color: #33334a;
-    --icon-color: #a89cf5;
-}
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.3); 
+    --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.5); 
+    --border-color: #33334a; 
+    --icon-color: #d48ca3; }
 
 body {
     background-color: var(--bg-body);
     color: var(--text-primary);
+}
+
+/* ---------- RETOUR AU SITE ---------- */
+.back-to-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: var(--icon-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.back-to-site:hover {
+    text-decoration: underline;
+}
+
+/* ---------- AUCUN RÉSULTAT ---------- */
+.no-result {
+    display: none;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 30px 0;
+    font-size: 0.95rem;
 }
 
 /* ---------- HEADER ---------- */

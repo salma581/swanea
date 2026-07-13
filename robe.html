@@ -2,31 +2,40 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Robe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robe - Swanéa by YSH</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
- <header class="navbar">
-    <img src="images/logo.jpg" alt="Logo de Swanéa" class="logo">
+  <header class="navbar">
+    <a href="index.html"><img src="images/logo.jpg" alt="Logo de Swanéa" class="logo"></a>
   </header>
 
   <section class="banner">
     <img src="images/banner.jpg" alt="Photo du banner">
-    <div class="overlay">
-      <!-- <h2>Élégance & Raffinement</h2>
-      <p>Louez votre robe parfaite</p> -->
+    <div class="overlay"></div>
+  </section>
+
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="index.html#robes">Nos Robes</a></li>
+      <li><a href="index.html#apropos">À Propos</a></li>
+      <li><a href="plan.html">Plan Instagram</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="robe-container">
+    <img id="robeImg" alt="">
+    <div>
+      <h2 id="robeTitle"></h2>
+      <p id="robeDesc"></p>
+      <p id="robePrice"></p>
+      <button onclick="goToLocation()">Louer</button>
     </div>
   </section>
-<section class="robe-container">
-  <img id="robeImg" />
-  <div>
-    <h2 id="robeTitle"></h2>
-    <p id="robeDesc"></p>
-    <p id="robePrice"></p>
-    <button onclick="goToLocation()">Louer</button>
-  </div>
-</section>
 
-<script src="script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
