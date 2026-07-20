@@ -53,7 +53,7 @@ body {
   position: relative;
   width: calc(100% - 40px);
   max-width: 1200px;
-  height: 600px;
+  height: 400px;
   margin: 30px auto 0;
   overflow: hidden;
   border-radius: 28px;
@@ -81,10 +81,12 @@ body {
 }
 
 /* ---------------- BALL ---------------- */
-
 .ball-container{
     width:170px;
     height:170px;
+}
+
+.ball-container.animate{
     animation:roll 2.2s ease forwards;
 }
 
@@ -125,18 +127,10 @@ body {
 }
 
 /* ---------------- TEXT ---------------- */
-
 .description-text{
-
     max-width:550px;
-
     opacity:0;
-
     transform:translateX(-70px);
-
-    animation:textReveal 1s ease forwards;
-
-    animation-delay:2.1s;
 }
 
 .description-text h2{
@@ -150,13 +144,16 @@ body {
 
 .description-text p{
 
-    font-size:1.1rem;
+    font-size:1.2rem;
 
     line-height:1.9;
 
     color:#555;
 }
-
+.description-text.animate{
+    animation:textReveal 1s ease forwards;
+    animation-delay:2.1s;
+}
 /* ---------------- ANIMATIONS ---------------- */
 
 @keyframes roll{
