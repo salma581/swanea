@@ -1,41 +1,78 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robe - Swanéa by YSH</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robe - Swanéa by YSH</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <header class="navbar">
-    <a href="index.html"><img src="images/logo.jpg" alt="Logo de Swanéa" class="logo"></a>
-  </header>
 
-  <section class="banner">
-    <img src="images/banner.png" alt="Photo du banner">
-   
-  </section>
+    <!-- ================= HEADER ================= -->
 
-  <nav class="nav">
-    <ul>
-      <li><a href="index.html">Accueil</a></li>
-      <li><a href="index.html#robes">Nos Robes</a></li>
-      <li><a href="index.html#apropos">À Propos</a></li>
-      <li><a href="plan.html">Plan Instagram</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-    </ul>
-  </nav>
+    <header class="navbar">
+        <a href="index.html">
+            <img src="images/logo.jpg" alt="Logo Swanéa" class="logo">
+        </a>
+    </header>
 
-  <section class="robe-container">
-    <img id="robeImg" alt="">
-    <div>
-      <h2 id="robeTitle"></h2>
-      <p id="robeDesc"></p>
-      <p id="robePrice"></p>
-      <button onclick="goToLocation()">Louer</button>
-    </div>
-  </section>
+    <!-- ================= BANNER ================= -->
 
-  <script src="js/script.js"></script>
+    <section class="banner">
+        <img src="images/banner.png" alt="Banner Swanéa">
+    </section>
+
+    <!-- ================= MENU ================= -->
+
+    <nav class="nav">
+
+        <ul>
+
+            <li><a href="index.html">Accueil</a></li>
+
+            <li><a href="index.html#robes">Nos Robes</a></li>
+
+            <li><a href="index.html#apropos">À Propos</a></li>
+
+            <li><a href="plan.html">Plan Instagram</a></li>
+
+            <li><a href="index.html#contact">Contact</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- ================= ROBE ================= -->
+
+    <section class="robe-container">
+
+        <img id="robeImg" src="" alt="Photo de la robe">
+
+        <div class="robe-info">
+
+            <h2 id="robeTitle"></h2>
+
+            <p id="robeDesc"></p>
+
+            <h3 id="robePrice"></h3>
+
+            <p id="robeStatut"></p>
+
+            <button id="btnLocation">
+                Louer cette robe
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FIREBASE ================= -->
+
+    <script type="module" src="js/robe.js"></script>
+
 </body>
+
 </html>
