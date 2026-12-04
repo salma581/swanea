@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap");
 /* style.css */
 
 
@@ -782,3 +783,154 @@ input:focus, select:focus, textarea:focus {
   .ajout-boutons .btn { flex: 1; }
   .liste-idees li { flex-wrap: wrap; }
 }
+
+/* =========================================================
+   THÈME ÉLÉGANT (couleurs du banner : crème, or, rose poudré)
+   ========================================================= */
+
+
+:root {
+  --creme: #fbf6f0;
+  --or-fonce: #a8814f;
+  --rose: #c98b9d;
+}
+
+body {
+  font-family: "Jost", Arial, sans-serif;
+  background: var(--creme);
+  color: #4a3f38;
+}
+
+h1, h2, .card h3, .robe-info h2, .footer-nom {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  color: var(--or-fonce);
+  letter-spacing: 0.3px;
+}
+
+.sur-titre {
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.75rem;
+  color: var(--rose);
+}
+
+/* ---- En-tête ---- */
+.navbar {
+  justify-content: center;
+  padding: 14px 20px 6px;
+  background: var(--creme);
+}
+.logo { width: 120px; }
+
+.nav {
+  background: var(--creme);
+  border-top: 1px solid #eadfd2;
+  border-bottom: 1px solid #eadfd2;
+}
+.nav a {
+  color: #8a6d4a;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.8rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+}
+.nav a:hover { color: var(--or-fonce); border-bottom-color: var(--or); }
+
+/* ---- Banner : image entière, sans la couper ---- */
+.banner {
+  height: auto;
+  aspect-ratio: 1717 / 916;
+  max-width: 1200px;
+}
+.banner img { height: 100%; object-fit: cover; object-position: center; }
+
+/* ---- Bienvenue ---- */
+.description-site {
+  background: linear-gradient(180deg, var(--creme), #f5ebe2);
+  padding: 100px 60px;
+}
+.description-text h2 { font-size: 2.8rem; margin: 0 0 18px; color: var(--or-fonce); }
+.description-text p { color: #6b5d52; }
+
+/* ---- Robes ---- */
+.section-robes { max-width: 1200px; margin: 0 auto; }
+.robes-entete h2 { font-size: 2.6rem; color: var(--or-fonce); }
+
+.card {
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(120, 90, 60, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(120, 90, 60, 0.16);
+}
+.card img {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  transition: transform 0.5s;
+}
+.card-img { overflow: hidden; }
+.card:hover img { transform: scale(1.04); }
+.card h3 { font-size: 1.35rem; margin: 14px 16px 0; }
+.card-type { margin: 0 16px 4px; }
+.card > span { margin: 0 16px 16px; color: var(--or); font-size: 1.05rem; }
+
+.filtre.actif { background: var(--or); border-color: var(--or); }
+
+/* ---- Notre univers ---- */
+.galerie {
+  background: white;
+  padding: 70px 40px;
+}
+.galerie h2 { font-size: 2.6rem; margin: 0 0 30px; color: var(--or-fonce); }
+.galerie-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  grid-template-columns: 2fr 1fr 1fr;
+}
+.galerie-grid img { height: 420px; border-radius: 18px; }
+
+/* ---- Pied de page ---- */
+.footer {
+  background: #f3e9df;
+  border-top: none;
+  padding: 50px 20px 30px;
+}
+.footer-cygne { width: 60px; }
+.footer-nom { font-size: 1.8rem; margin: 6px 0 2px; }
+.footer-texte { color: #8a6d4a; margin: 0 0 20px; }
+.footer .btn-insta {
+  display: inline-block;
+  background: var(--or);
+  color: white;
+  padding: 12px 26px;
+  border-radius: 30px;
+  font-weight: 500;
+}
+.footer .btn-insta:hover { filter: brightness(1.07); }
+.footer-copy { color: #a89580; font-size: 0.8rem; margin-top: 26px; }
+
+@media (max-width: 760px) {
+  .logo { width: 90px; }
+  .nav a { font-size: 0.72rem; letter-spacing: 1px; }
+  .banner { height: auto; width: calc(100% - 32px); margin-top: 16px; border-radius: 18px; }
+  .description-site { padding: 50px 20px; }
+  .description-text h2 { font-size: 2.1rem; }
+  .robes-entete h2, .galerie h2 { font-size: 2.1rem; }
+  .card h3 { font-size: 1.15rem; margin: 10px 12px 0; }
+  .card-type { margin: 0 12px 2px; font-size: 0.78rem; }
+  .card > span { margin: 0 12px 12px; }
+  .galerie { padding: 50px 16px; }
+  .galerie-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .galerie-grid img { height: 260px; }
+  .galerie-grid img.grande { grid-column: 1 / -1; height: auto; aspect-ratio: 3 / 2; }
+}
+
+/* fond blanc du logo et du cygne fondu dans le fond crème */
+.logo, .footer-cygne { mix-blend-mode: multiply; }
+.description-text .sur-titre { font-size: 0.75rem; line-height: 1.4; color: var(--rose); margin-bottom: 8px; }

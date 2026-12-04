@@ -1,295 +1,64 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plan Instagram - Swanéa</title>
-
-    <link rel="stylesheet" href="css/plan.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idées Instagram - Swanéa by YSH</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="./images/swanea.png">
 </head>
-
 <body>
 
-<nav class="plan-nav">
-    <a href="index.html" class="back-to-site"><i class="fa-solid fa-arrow-left"></i> Retour au site</a>
-    <a href="historique.html" class="back-to-site"><i class="fa-solid fa-clock-rotate-left"></i> Locations</a>
-</nav>
+  <header class="navbar">
+    <a href="index.html"><img src="images/logo.jpg" alt="Logo de Swanéa" class="logo"></a>
+  </header>
 
-<header class="header">
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="index.html#robes">Nos Robes</a></li>
+      <li><a href="historique.html">Locations</a></li>
+      <li><a href="location.html">Nouvelle location</a></li>
+      <li><a href="plan.html">Idées Instagram</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-    <div class="logo">
-        <i class="fa-solid fa-lightbulb"></i>
-        <div>
-            <h1>Idées Instagram Swanéa</h1>
-            <p>Idées de contenu, simples et prêtes à filmer</p>
-        </div>
-    </div>
+  <main class="page etroite">
+    <h1>Idées Instagram</h1>
+    <div id="message"></div>
 
-    <button class="dark-mode-btn">
-        <i class="fa-solid fa-moon"></i>
-    </button>
+    <!-- Dernière publication par type -->
+    <section class="dernieres" id="dernieres"></section>
 
-</header>
-
-<!-- ================= DASHBOARD ================= -->
-
-<section class="dashboard">
-
-    <div class="stat-card">
-        <i class="fa-solid fa-video"></i>
-        <h2 id="countReels">0</h2>
-        <span>Réels</span>
-    </div>
-
-    <div class="stat-card">
-        <i class="fa-solid fa-image"></i>
-        <h2 id="countPublications">0</h2>
-        <span>Publications</span>
-    </div>
-
-    <div class="stat-card">
-        <i class="fa-solid fa-mobile-screen-button"></i>
-        <h2 id="countStories">0</h2>
-        <span>Stories</span>
-    </div>
-
-    <div class="stat-card">
-        <i class="fa-solid fa-star"></i>
-        <h2 id="countFavoris">0</h2>
-        <span>Favoris</span>
-    </div>
-
-</section>
-
-<!-- ================= MES IDÉES (enregistrées dans Firebase) ================= -->
-
-<section class="mes-idees">
-
-    <div class="section-title">
-        <h2>✨ Mes idées</h2>
-        <div class="mes-filtres" id="mesFiltres">
-            <button class="filtre-idee active" data-f="afaire">À faire <span></span></button>
-            <button class="filtre-idee" data-f="faites">Faites <span></span></button>
-            <button class="filtre-idee" data-f="toutes">Toutes</button>
-        </div>
-    </div>
-
-    <form id="formIdee" class="idee-form">
-        <input name="titre" type="text" placeholder="Nouvelle idée (ex : story avant/après caftan vert)" required>
-        <select name="type">
-            <option value="stories">📱 Story</option>
-            <option value="reels">🎥 Réel</option>
-            <option value="publications">📸 Publication</option>
-            <option value="conseils">💡 Conseil</option>
-            <option value="coulisses">🎬 Coulisses</option>
-        </select>
-        <select name="robeId" id="selectRobeIdee">
-            <option value="">Robe (optionnel)</option>
-        </select>
-        <input name="datePrevue" type="date" title="Date prévue">
-        <textarea name="description" rows="2" placeholder="Détails : musique, texte, plans à filmer..."></textarea>
-        <button type="submit"><i class="fa-solid fa-plus"></i> Ajouter</button>
+    <!-- Ajouter -->
+    <form id="formIdee" class="panneau ajout-idee">
+      <select name="type" aria-label="Type">
+        <option value="stories">Story</option>
+        <option value="reels">Réel</option>
+        <option value="publications">Publication</option>
+        <option value="conseils">Conseil</option>
+      </select>
+      <input name="titre" type="text" placeholder="Ex : story conseil sur les caftans" required>
+      <input name="date" type="date" aria-label="Date">
+      <div class="ajout-boutons">
+        <button type="submit" class="btn secondaire" data-fait="false">+ À faire</button>
+        <button type="submit" class="btn" data-fait="true">✓ C'est publié</button>
+      </div>
     </form>
-    <p id="ideeMessage" class="idee-message"></p>
 
-    <div class="cards" id="mesIdees"></div>
+    <section class="bloc-idees">
+      <h2>À faire</h2>
+      <ul class="liste-idees" id="aFaire"></ul>
+    </section>
 
-</section>
+    <section class="bloc-idees">
+      <h2>Déjà publié</h2>
+      <ul class="liste-idees" id="publiees"></ul>
+      <button class="btn-lien" id="voirPlus" hidden>Voir plus</button>
+    </section>
+  </main>
 
-<h2 class="inspiration-titre">💭 Inspiration</h2>
-
-<!-- ================= RECHERCHE ================= -->
-
-<section class="search-section">
-
-    <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input id="searchInput" type="text" placeholder="Rechercher une idée...">
-    </div>
-
-</section>
-
-<!-- ================= FILTRES ================= -->
-
-<section class="filters">
-    <button class="filter active" data-filter="all">Tous</button>
-    <button class="filter" data-filter="reels">🎥 Réels</button>
-    <button class="filter" data-filter="publications">📸 Publications</button>
-    <button class="filter" data-filter="stories">📱 Stories</button>
-    <button class="filter" data-filter="conseils">💡 Conseils</button>
-    <button class="filter" data-filter="coulisses">🎬 Coulisses</button>
-    <button class="filter" data-filter="favoris">❤️ Favoris</button>
-</section>
-
-<!-- ================= REELS ================= -->
-
-<section class="content-section">
-
-    <div class="section-title">
-        <h2>🎥 Réels</h2>
-        <button class="view-all">Tout afficher</button>
-    </div>
-
-    <div class="cards">
-
-        <article class="idea-card" data-category="reels" data-favorite="false">
-            <div class="card-header">
-                <span class="category">Réel</span>
-                <i class="fa-regular fa-star favorite-icon"></i>
-            </div>
-            <h3>Découverte d'une robe</h3>
-            <p>Présenter une robe sous plusieurs angles avec une musique tendance.</p>
-            <h4>À filmer</h4>
-            <ul>
-                <li>Vue générale</li>
-                <li>Broderies</li>
-                <li>Manches</li>
-                <li>Dos</li>
-                <li>Robe entière</li>
-            </ul>
-            <div class="tags">
-                <span>Mariage</span>
-                <span>Débutant</span>
-                <span>Visibilité</span>
-            </div>
-            <button class="details-btn">Voir les détails</button>
-        </article>
-
-        <article class="idea-card" data-category="reels" data-favorite="false">
-            <div class="card-header">
-                <span class="category">Réel</span>
-                <i class="fa-regular fa-star favorite-icon"></i>
-            </div>
-            <h3>Avant / Après</h3>
-            <p>Montrer la robe pliée puis une transition vers le mannequin.</p>
-            <h4>À filmer</h4>
-            <ul>
-                <li>Robe pliée</li>
-                <li>Transition</li>
-                <li>Robe sur mannequin</li>
-            </ul>
-            <div class="tags">
-                <span>Transformation</span>
-                <span>Viral</span>
-            </div>
-            <button class="details-btn">Voir les détails</button>
-        </article>
-
-        <article class="idea-card" data-category="coulisses" data-favorite="false">
-            <div class="card-header">
-                <span class="category">Coulisses</span>
-                <i class="fa-regular fa-star favorite-icon"></i>
-            </div>
-            <h3>Préparation d'une location</h3>
-            <p>Montrer tout le soin apporté avant qu'une cliente récupère sa robe.</p>
-            <h4>À filmer</h4>
-            <ul>
-                <li>Repassage</li>
-                <li>Parfum</li>
-                <li>Housse</li>
-                <li>Cintre</li>
-            </ul>
-            <div class="tags">
-                <span>Confiance</span>
-                <span>Service</span>
-            </div>
-            <button class="details-btn">Voir les détails</button>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- ================= PUBLICATIONS ================= -->
-
-<section class="content-section">
-
-    <div class="section-title">
-        <h2>📸 Publications</h2>
-        <button class="view-all">Tout afficher</button>
-    </div>
-
-    <div class="cards">
-
-        <article class="idea-card" data-category="publications" data-favorite="false">
-            <div class="card-header">
-                <span class="category">Publication</span>
-                <i class="fa-regular fa-star favorite-icon"></i>
-            </div>
-            <h3>Carrousel d'une robe</h3>
-            <p>Présenter une robe avec plusieurs photos détaillées.</p>
-            <ul>
-                <li>Photo entière</li>
-                <li>Détails</li>
-                <li>Dos</li>
-                <li>Manches</li>
-                <li>Accessoires</li>
-            </ul>
-            <div class="tags">
-                <span>Carrousel</span>
-                <span>Engagement</span>
-            </div>
-            <button class="details-btn">Voir les détails</button>
-        </article>
-
-        <article class="idea-card" data-category="conseils" data-favorite="false">
-            <div class="card-header">
-                <span class="category">Conseil</span>
-                <i class="fa-regular fa-star favorite-icon"></i>
-            </div>
-            <h3>Le Conseil Swanea</h3>
-            <p>Publier un conseil mode utile avec un design élégant.</p>
-            <div class="tags">
-                <span>Conseil</span>
-                <span>Partage</span>
-            </div>
-            <button class="details-btn">Voir les détails</button>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- ================= STORIES ================= -->
-
-<section class="content-section">
-
-    <div class="section-title">
-        <h2>📱 Stories</h2>
-        <button class="view-all">Tout afficher</button>
-    </div>
-
-    <div class="cards">
-
-        <article class="idea-card" data-category="stories" data-favorite="false">
-            <div class="card-header">
-                <span class="category">Story</span>
-                <i class="fa-regular fa-star favorite-icon"></i>
-            </div>
-            <h3>Sondage "Quelle robe pour ce week-end ?"</h3>
-            <p>Proposer 2 robes en story avec un sondage pour faire participer la communauté.</p>
-            <div class="tags">
-                <span>Interaction</span>
-                <span>Rapide</span>
-            </div>
-            <button class="details-btn">Voir les détails</button>
-        </article>
-
-    </div>
-
-</section>
-
-<p class="no-result" id="noResult">Aucune idée ne correspond à ta recherche.</p>
-
-<script src="js/plan.js"></script>
-<script type="module" src="js/idees.js"></script>
+  <script type="module" src="js/idees.js"></script>
 </body>
 </html>
