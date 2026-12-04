@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Locations - Swanéa by YSH</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="./images/swanea.png">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html"><img src="images/logo.jpg" alt="Logo de Swanéa" class="logo"></a>
+  </header>
+
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="index.html#robes">Nos Robes</a></li>
+      <li><a href="historique.html">Locations</a></li>
+      <li><a href="location.html">Nouvelle location</a></li>
+      <li><a href="plan.html">Idées Instagram</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="page">
+    <div class="titre-page">
+      <h1>Locations</h1>
+      <a href="location.html" class="btn">+ Nouvelle location</a>
+    </div>
+
+    <div id="message"></div>
+
+    <section class="stats">
+      <div class="stat"><strong id="statEnCours">–</strong><span>Robes chez les clientes</span></div>
+      <div class="stat"><strong id="statAVenir">–</strong><span>Réservations à venir</span></div>
+      <div class="stat attention"><strong id="statAConfirmer">–</strong><span>Retours à confirmer</span></div>
+      <div class="stat"><strong id="statMois">–</strong><span id="statMoisLabel">Ce mois-ci</span></div>
+    </section>
+
+    <section class="outils">
+      <input type="search" id="recherche" placeholder="Rechercher une cliente, un téléphone, une robe...">
+      <div class="filtres" id="filtres">
+        <button class="filtre actif" data-filtre="tous">Toutes</button>
+        <button class="filtre" data-filtre="en-cours">En cours</button>
+        <button class="filtre" data-filtre="a-venir">À venir</button>
+        <button class="filtre" data-filtre="a-confirmer">Retour à confirmer</button>
+        <button class="filtre" data-filtre="terminee">Rendues</button>
+      </div>
+    </section>
+
+    <div id="liste" class="loc-liste"></div>
+  </main>
+
+  <script type="module" src="js/historique.js"></script>
+</body>
+</html>

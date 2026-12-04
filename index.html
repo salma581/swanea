@@ -13,183 +13,46 @@
     <a href="index.html"><img src="images/logo.jpg" alt="Logo de Swanéa" class="logo"></a>
   </header>
 
-  
   <nav class="nav">
     <ul>
       <li><a href="index.html">Accueil</a></li>
       <li><a href="index.html#robes">Nos Robes</a></li>
-      <li><a href="index.html#apropos">À Propos</a></li>
-      <li><a href="plan.html">Plan Instagram</a></li>
+      <li><a href="historique.html">Locations</a></li>
+      <li><a href="location.html">Nouvelle location</a></li>
+      <li><a href="plan.html">Idées Instagram</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
-  
+
   <section class="banner">
     <img src="images/banner.png" alt="Photo du banner">
-   
   </section>
 
-
-<section class="description-site" id="apropos">
-
+  <section class="description-site" id="apropos">
     <div class="ball-container">
-        <div class="ball"></div>
+      <div class="ball"></div>
     </div>
-
     <div class="description-text">
-        <h2>Bienvenue chez Swanéa by YSH</h2>
+      <h2>Bienvenue chez Swanéa by YSH</h2>
+      <p>
+        Swanéa vous propose une sélection de robes élégantes et raffinées
+        pour sublimer vos événements. Découvrez des modèles uniques,
+        pensés pour allier style, féminité et distinction.
+      </p>
+    </div>
+  </section>
 
-        <p>
-            Swanéa vous propose une sélection de robes élégantes et raffinées
-            pour sublimer vos événements. Découvrez des modèles uniques,
-            pensés pour allier style, féminité et distinction.
-        </p>
+  <section class="section-robes" id="robes">
+    <div class="robes-entete">
+      <h2>Nos robes</h2>
+      <div class="filtres" id="filtresRobes">
+        <button class="filtre actif" data-filtre="toutes">Toutes <span></span></button>
+        <button class="filtre" data-filtre="disponible">Disponibles <span></span></button>
+        <button class="filtre" data-filtre="louee">Louées <span></span></button>
+      </div>
     </div>
-
-</section>
-
-  <section class="robes" id="robes">
-
-    <div class="card" onclick="goToRobe('robe2')">
-      <img src="images/ROBE/img2.jpg" alt="Robe noire">
-      <h3>Vente et Location</h3>
-      <span>1500 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe3')">
-      <img src="images/ROBE/img3.jpg" alt="caftan blanc">
-      <h3>Location</h3>
-      <span>5000 DA</span>
-    </div>
-
-     <div class="card" onclick="goToRobe('robe4')">
-      <img src="images/ROBE/IMG4.jpg" alt="Robe Saumon">
-      <h3>Location</h3>
-      <span>7000 DA</span>
-    </div>
-
-     <div class="card" onclick="goToRobe('robe5')">
-      <img src="images/ROBE/IMG5.jpg" alt="Robe PRUNE">
-      <h3>Location</h3>
-      <span>3000 DA</span>
-    </div>
-
-     <div class="card" onclick="goToRobe('robe6')">
-      <img src="images/ROBE/IMG6.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>2500 DA</span>
-    </div>
-
-     <div class="card" onclick="goToRobe('robe7')">
-      <img src="images/ROBE/IMG7.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>11000 DA</span>
-    </div>
-
-     <div class="card" onclick="goToRobe('robe8')">
-      <img src="images/ROBE/IMG8.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>5000 DA</span>
-    </div>
-
-     <div class="card" onclick="goToRobe('robe9')">
-      <img src="images/ROBE/IMG9.jpg" alt="Robe Luxe">
-      <h3>Vente et Location</h3>
-      <span>2000 DA</span>
-    </div>
-
-     <div class="card" onclick="goToRobe('robe10')">
-      <img src="images/ROBE/IMG10.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>7000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe11')">
-      <img src="images/ROBE/IMG11.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>2500 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe12')">
-      <img src="images/ROBE/IMG12.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>5000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe13')">
-      <img src="images/ROBE/IMG13.jpg" alt="Robe Luxe">
-      <h3>Vente et Location</h3>
-      <span>3500 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe14')">
-      <img src="images/ROBE/IMG14.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>4000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe15')">
-      <img src="images/ROBE/IMG15.jpg" alt="Robe Luxe">
-      <h3>Robe Luxe</h3>
-      <span>5000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe16')">
-      <img src="images/ROBE/IMG16.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>3000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe17')">
-      <img src="images/ROBE/IMG17.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>6000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe18')">
-      <img src="images/ROBE/IMG18.jpg" alt="Robe Luxe">
-      <h3>Vente et Location</h3>
-      <span>2500 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe19')">
-      <img src="images/ROBE/IMG19.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>9000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe20')">
-      <img src="images/ROBE/IMG20.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>2500 DA</span>
-    </div>
-    <div class="card" onclick="goToRobe('robe20')">
-      <img src="images/ROBE/IMG21.jpg" alt="kabyle rouge">
-      <h3>Location</h3>
-      <span>5000 DA</span>
-    </div>
-    <div class="card" onclick="goToRobe('robe20')">
-      <img src="images/ROBE/IMG22.jpg" alt="Robe noire simple">
-      <h3>Vente etLocation</h3>
-      <span>2000 DA</span>
-    </div>
-    <div class="card" onclick="goToRobe('robe20')">
-      <img src="images/ROBE/IMG23.jpg" alt="Robe abaya">
-      <h3>Location</h3>
-      <span>4000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe20')">
-      <img src="images/ROBE/IMG24.jpg" alt="Caftan vert">
-      <h3>Location</h3>
-      <span>6000 DA</span>
-    </div>
-
-    <div class="card" onclick="goToRobe('robe20')">
-      <img src="images/ROBE/IMG26.jpg" alt="Robe Luxe">
-      <h3>Location</h3>
-      <span>3000 DA</span>
-    </div>
+    <div id="messageRobes"></div>
+    <div class="robes" id="robesGrid"></div>
   </section>
 
   <section class="galerie">
@@ -205,8 +68,7 @@
     <p>© 2026 Swanéa by YSH</p>
     <a href="https://www.instagram.com/swanea__?igsh=a3h5Z2c0eDhhNGZj&utm_source=qr">Instagram</a>
   </footer>
-  
-<script type="module" src="js/index.js"></script>
-  
+
+  <script type="module" src="js/index.js"></script>
 </body>
 </html>

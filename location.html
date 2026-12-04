@@ -3,44 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Location - Swanéa by YSH</title>
+  <title>Nouvelle location - Swanéa by YSH</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="./images/swanea.png">
 </head>
 <body>
+
   <header class="navbar">
     <a href="index.html"><img src="images/logo.jpg" alt="Logo de Swanéa" class="logo"></a>
   </header>
-
-  <section class="banner">
-    <img src="images/banner.png" alt="Photo du banner">
-   
-  </section>
 
   <nav class="nav">
     <ul>
       <li><a href="index.html">Accueil</a></li>
       <li><a href="index.html#robes">Nos Robes</a></li>
-      <li><a href="index.html#apropos">À Propos</a></li>
-      <li><a href="plan.html">Plan Instagram</a></li>
+      <li><a href="historique.html">Locations</a></li>
+      <li><a href="location.html">Nouvelle location</a></li>
+      <li><a href="plan.html">Idées Instagram</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </nav>
 
-  <form id="formLocation">
-    <h2>Location robe</h2>
-    <input type="text" name="nom" placeholder="Nom" required>
-    <input type="tel" name="telephone" placeholder="Téléphone" required>
-    <label>Date de début
-      <input type="date" name="dateDebut" required>
-    </label>
-    <label>Date de fin
-      <input type="date" name="dateFin" required>
-    </label>
-    <input type="number" name="prix" placeholder="Prix" required>
-    <input type="number" name="numeroCarte" placeholder="Numéro de la carte" required>
-    <button type="submit">Valider</button>
-  </form>
+  <main class="page etroite">
+    <div id="message"></div>
 
-  <script src="js/script.js"></script>
+    <form id="formLocation" class="panneau">
+      <h2>Nouvelle location</h2>
+
+      <div class="choix-robe">
+        <img id="apercu" src="" alt="" hidden>
+        <label>Robe
+          <select name="robe" id="selectRobe" required>
+            <option value="">— Choisir une robe —</option>
+          </select>
+        </label>
+        <p id="etatChoisie" class="statut-robe"></p>
+      </div>
+    </form>
+  </main>
+
+  <script type="module" src="js/location.js"></script>
 </body>
 </html>

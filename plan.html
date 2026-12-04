@@ -18,16 +18,17 @@
 
 <body>
 
-<a href="index.html" class="back-to-site">
-    <i class="fa-solid fa-arrow-left"></i> Retour au site
-</a>
+<nav class="plan-nav">
+    <a href="index.html" class="back-to-site"><i class="fa-solid fa-arrow-left"></i> Retour au site</a>
+    <a href="historique.html" class="back-to-site"><i class="fa-solid fa-clock-rotate-left"></i> Locations</a>
+</nav>
 
 <header class="header">
 
     <div class="logo">
         <i class="fa-solid fa-lightbulb"></i>
         <div>
-            <h1>Plan Instagram Swanea</h1>
+            <h1>Idées Instagram Swanéa</h1>
             <p>Idées de contenu, simples et prêtes à filmer</p>
         </div>
     </div>
@@ -67,6 +68,43 @@
     </div>
 
 </section>
+
+<!-- ================= MES IDÉES (enregistrées dans Firebase) ================= -->
+
+<section class="mes-idees">
+
+    <div class="section-title">
+        <h2>✨ Mes idées</h2>
+        <div class="mes-filtres" id="mesFiltres">
+            <button class="filtre-idee active" data-f="afaire">À faire <span></span></button>
+            <button class="filtre-idee" data-f="faites">Faites <span></span></button>
+            <button class="filtre-idee" data-f="toutes">Toutes</button>
+        </div>
+    </div>
+
+    <form id="formIdee" class="idee-form">
+        <input name="titre" type="text" placeholder="Nouvelle idée (ex : story avant/après caftan vert)" required>
+        <select name="type">
+            <option value="stories">📱 Story</option>
+            <option value="reels">🎥 Réel</option>
+            <option value="publications">📸 Publication</option>
+            <option value="conseils">💡 Conseil</option>
+            <option value="coulisses">🎬 Coulisses</option>
+        </select>
+        <select name="robeId" id="selectRobeIdee">
+            <option value="">Robe (optionnel)</option>
+        </select>
+        <input name="datePrevue" type="date" title="Date prévue">
+        <textarea name="description" rows="2" placeholder="Détails : musique, texte, plans à filmer..."></textarea>
+        <button type="submit"><i class="fa-solid fa-plus"></i> Ajouter</button>
+    </form>
+    <p id="ideeMessage" class="idee-message"></p>
+
+    <div class="cards" id="mesIdees"></div>
+
+</section>
+
+<h2 class="inspiration-titre">💭 Inspiration</h2>
 
 <!-- ================= RECHERCHE ================= -->
 
@@ -252,5 +290,6 @@
 <p class="no-result" id="noResult">Aucune idée ne correspond à ta recherche.</p>
 
 <script src="js/plan.js"></script>
+<script type="module" src="js/idees.js"></script>
 </body>
 </html>

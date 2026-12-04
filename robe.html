@@ -1,78 +1,85 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Robe - Swanéa by YSH</title>
-
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robe - Swanéa by YSH</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="./images/swanea.png">
 </head>
-
 <body>
 
-    <!-- ================= HEADER ================= -->
+  <header class="navbar">
+    <a href="index.html"><img src="images/logo.jpg" alt="Logo de Swanéa" class="logo"></a>
+  </header>
 
-    <header class="navbar">
-        <a href="index.html">
-            <img src="images/logo.jpg" alt="Logo Swanéa" class="logo">
-        </a>
-    </header>
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="index.html#robes">Nos Robes</a></li>
+      <li><a href="historique.html">Locations</a></li>
+      <li><a href="location.html">Nouvelle location</a></li>
+      <li><a href="plan.html">Idées Instagram</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
 
-    <!-- ================= BANNER ================= -->
+  <main class="page">
+    <a href="index.html#robes" class="retour">← Toutes les robes</a>
+    <div id="message"></div>
 
-    <section class="banner">
-        <img src="images/banner.png" alt="Banner Swanéa">
-    </section>
+    <!-- ===== Fiche de la robe ===== -->
+    <section class="robe-container" id="fiche" hidden>
+      <img id="robeImg" src="" alt="Photo de la robe">
 
-    <!-- ================= MENU ================= -->
+      <div class="robe-info">
+        <p id="robeStatut" class="statut-robe"></p>
+        <h2 id="robeTitle"></h2>
+        <p class="robe-type" id="robeType"></p>
+        <h3 id="robePrice"></h3>
+        <p id="robeDetails" class="robe-details"></p>
+        <p id="robeDesc"></p>
 
-    <nav class="nav">
-
-        <ul>
-
-            <li><a href="index.html">Accueil</a></li>
-
-            <li><a href="index.html#robes">Nos Robes</a></li>
-
-            <li><a href="index.html#apropos">À Propos</a></li>
-
-            <li><a href="plan.html">Plan Instagram</a></li>
-
-            <li><a href="index.html#contact">Contact</a></li>
-
-        </ul>
-
-    </nav>
-
-    <!-- ================= ROBE ================= -->
-
-    <section class="robe-container">
-
-        <img id="robeImg" src="" alt="Photo de la robe">
-
-        <div class="robe-info">
-
-            <h2 id="robeTitle"></h2>
-
-            <p id="robeDesc"></p>
-
-            <h3 id="robePrice"></h3>
-
-            <p id="robeStatut"></p>
-
-            <button id="btnLocation">
-                Louer cette robe
-            </button>
-
+        <div class="boutons">
+          <button class="btn" id="btnLouer">Louer cette robe</button>
+          <button class="btn secondaire" id="btnModifier">Modifier les infos</button>
         </div>
 
+        <!-- Modifier les infos -->
+        <form id="formRobe" class="panneau" hidden>
+          <h3>Modifier les infos</h3>
+          <div class="champs">
+            <label class="large">Nom <input type="text" name="nom"></label>
+            <label>Prix (DA) <input type="number" name="prix" min="0"></label>
+            <label>Type
+              <select name="type">
+                <option>Location</option>
+                <option>Vente et location</option>
+                <option>Vente</option>
+              </select>
+            </label>
+            <label>Taille <input type="text" name="taille" placeholder="ex : 38-40"></label>
+            <label>Couleur <input type="text" name="couleur"></label>
+            <label class="large">Description <textarea name="description" rows="3"></textarea></label>
+          </div>
+          <p class="form-message" aria-live="polite"></p>
+          <button type="submit" class="btn">Enregistrer</button>
+        </form>
+
+        <!-- Nouvelle location -->
+        <form id="formLocation" class="panneau" hidden>
+          <h3>Nouvelle location</h3>
+        </form>
+      </div>
     </section>
 
-    <!-- ================= FIREBASE ================= -->
+    <!-- ===== Historique de la robe ===== -->
+    <section class="bloc" id="blocHistorique" hidden>
+      <h2>Historique des locations</h2>
+      <div id="historique" class="loc-liste"></div>
+    </section>
+  </main>
 
-    <script type="module" src="js/robe.js"></script>
-
+  <script type="module" src="js/robe.js"></script>
 </body>
-
 </html>

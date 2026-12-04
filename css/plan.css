@@ -625,3 +625,155 @@ body {
         font-size: 0.7rem;
     }
 }
+/* ================= NAVIGATION ================= */
+.plan-nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+/* ================= MES IDÉES ================= */
+.mes-idees {
+    background: var(--bg-header);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 40px;
+    border: 1px solid var(--border-color);
+}
+
+.mes-filtres {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.section-title .filtre-idee.active {
+    background: var(--bg-filter-active);
+    color: #fff;
+}
+
+.filtre-idee span:not(:empty) {
+    margin-left: 4px;
+    opacity: 0.8;
+}
+
+.idee-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.idee-form input,
+.idee-form select,
+.idee-form textarea {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-search);
+    color: var(--text-primary);
+    min-width: 0;
+}
+
+.idee-form textarea {
+    grid-column: 1 / 4;
+    resize: vertical;
+}
+
+.idee-form button {
+    background: var(--bg-filter-active);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 14px;
+}
+
+.idee-form button:hover {
+    filter: brightness(1.06);
+}
+
+.idee-message {
+    color: #c0392b;
+    font-size: 0.85rem;
+    min-height: 1.2em;
+    margin-bottom: 10px;
+}
+
+.vide-idees {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 10px 0;
+}
+
+.ma-idee.faite {
+    opacity: 0.6;
+}
+
+.ma-idee.faite h3 {
+    text-decoration: line-through;
+}
+
+.icone-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px;
+}
+
+.icone-btn:hover {
+    color: #c0392b;
+}
+
+.idee-robe {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.idee-robe img {
+    width: 42px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.tags span.retard {
+    background: #fde2e1;
+    color: #b03a2e;
+}
+
+.details-btn:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.inspiration-titre {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+    .idee-form {
+        grid-template-columns: 1fr 1fr;
+    }
+    .idee-form input[name="titre"],
+    .idee-form textarea {
+        grid-column: 1 / -1;
+    }
+    .mes-idees {
+        padding: 16px;
+    }
+}
