@@ -2,6 +2,10 @@
 // Le site reste caché tant que personne n'est connecté.
 // Les comptes se créent dans la console Firebase > Authentication > Utilisateurs.
 
+// ⚠️ Mets "true" quand la connexion e-mail/mot de passe est activée dans Firebase
+// et que vos deux comptes sont créés. Avec "false", le site s'ouvre sans connexion.
+const CONNEXION_ACTIVE = false;
+
 import { auth } from "./firebase.js";
 import {
   onAuthStateChanged,
@@ -48,7 +52,7 @@ document.head.insertAdjacentHTML("beforeend", `
   .btn-deconnexion:hover { color: #d48ca3; }
 </style>`);
 
-document.body.classList.add("attente");
+if (CONNEXION_ACTIVE) document.body.classList.add("attente");
 
 // ---------- Écran de connexion ----------
 let ecran = null;
@@ -135,7 +139,8 @@ export function connecte() {
   return pret;
 }
 
-onAuthStateChanged(auth, user => {
+if (!CONNEXION_ACTIVE) resoudre(null);
+else onAuthStateChanged(auth, user => {
   if (user) {
     if (ecran) { ecran.remove(); ecran = null; }
     document.body.classList.remove("attente");
